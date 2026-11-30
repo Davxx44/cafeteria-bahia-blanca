@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cafetería Bahía Blanca · Chamartín</title>
+  <meta name="description" content="Propuesta de web para Cafetería Bahía Blanca, calle San Ramón Nonato 4, Chamartín. Desayunos, tortilla, menú del día y terraza tranquila junto a la estación." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,520;9..144,640&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f6efe4; --deep: #efe4d2; --ink: #2c1810; --muted: #6f5b4c;
+      --line: #e2d3bf; --terra: #9a3f24; --terra-deep: #7a3018; --brass: #b8893d;
+      --bar: #1a120e; --foam: #fffaf3;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Outfit, system-ui, sans-serif; line-height: 1.5; }
+    a { color: inherit; }
+    button, a { cursor: pointer; }
+    .banner { background: var(--bar); color: var(--paper); text-align: center; font-size: 0.9rem; padding: 0.55rem 1rem; margin: 0; }
+    header { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.75rem 1.25rem; background: color-mix(in srgb, var(--paper) 90%, transparent); border-bottom: 1px solid var(--line); backdrop-filter: blur(10px); }
+    .brand { font-family: Fraunces, Georgia, serif; font-size: 1.25rem; text-decoration: none; }
+    nav { display: none; gap: 1.4rem; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+    .btn { display: inline-block; background: var(--terra); color: var(--foam); text-decoration: none; border-radius: 999px; padding: 0.7rem 1.1rem; font-size: 0.95rem; border: 0; }
+    .btn.ghost { background: transparent; color: var(--paper); border: 1px solid color-mix(in srgb, var(--paper) 35%, transparent); }
+    .btn.line { background: var(--foam); color: var(--ink); border: 1px solid var(--line); }
+    .hero { position: relative; min-height: 100svh; background: #3a241c; color: var(--paper); overflow: hidden; }
+    #scene { position: absolute; inset: 0; }
+    #scene canvas { width: 100%; height: 100%; display: block; }
+    .scrim { position: absolute; inset: 0; background: linear-gradient(to top, var(--bar), color-mix(in srgb, var(--bar) 55%, transparent), transparent); pointer-events: none; }
+    .hero-copy { position: relative; z-index: 1; max-width: 72rem; margin: 0 auto; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 7rem 1.25rem 3rem; }
+    .kicker { color: var(--brass); letter-spacing: 0.04em; font-size: 0.95rem; }
+    h1, h2 { font-family: Fraunces, Georgia, serif; font-weight: 520; letter-spacing: -0.03em; line-height: 0.95; margin: 0.4rem 0 0; }
+    h1 { font-size: clamp(2.7rem, 8vw, 4.6rem); max-width: 12ch; }
+    h2 { font-size: clamp(2.1rem, 5vw, 3.2rem); }
+    .lede { max-width: 36rem; color: color-mix(in srgb, var(--paper) 86%, transparent); font-size: 1.05rem; }
+    .row { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.4rem; }
+    .wrap { max-width: 72rem; margin: 0 auto; padding: 4rem 1.25rem; }
+    .split { display: grid; gap: 1.5rem; }
+    .muted { color: var(--muted); }
+    .band { background: var(--deep); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.4rem; }
+    .tabs button { border-radius: 999px; border: 0; padding: 0.55rem 0.95rem; background: var(--foam); color: var(--ink); font: inherit; }
+    .tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+    .sheet { margin-top: 1rem; background: var(--foam); border: 1px solid var(--line); border-radius: 1.25rem; padding: 1.4rem 1.2rem; }
+    .dish { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.9rem 0; border-top: 1px solid var(--line); }
+    .dish strong { font-family: Fraunces, Georgia, serif; font-size: 1.35rem; font-weight: 520; }
+    .price { color: var(--terra); font-weight: 600; }
+    .cards, .voices { display: grid; gap: 0.8rem; }
+    .card, figure { background: var(--foam); border: 1px solid var(--line); border-radius: 1.25rem; padding: 1.1rem 1.15rem; margin: 0; }
+    figure blockquote { font-family: Fraunces, Georgia, serif; font-size: 1.35rem; line-height: 1.25; margin: 0; }
+    figcaption { margin-top: 0.8rem; color: var(--muted); font-size: 0.9rem; }
+    .facts { display: grid; gap: 0.8rem; margin-top: 1.5rem; }
+    .barbox { margin-top: 1rem; background: var(--bar); color: var(--paper); border-radius: 1.25rem; padding: 1.3rem; display: grid; gap: 1.2rem; }
+    .barbox a { color: var(--paper); }
+    iframe { width: 100%; height: 20rem; border: 0; border-radius: 1.25rem; background: var(--foam); }
+    footer { border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: 0.9rem; padding: 1.5rem; }
+    @media (min-width: 720px) {
+      nav { display: flex; }
+      .scrim { background: linear-gradient(to right, var(--bar), color-mix(in srgb, var(--bar) 72%, transparent) 46%, transparent 68%); }
+      .hero-copy { justify-content: center; padding-bottom: 0; }
+      .split, .facts, .voices, .barbox { grid-template-columns: 1fr 1fr; }
+      .facts { grid-template-columns: 1fr 1fr 1fr; }
+      .barbox { grid-template-columns: 1fr 1.2fr 1fr; }
+      .dish { flex-direction: row; justify-content: space-between; align-items: baseline; gap: 2rem; }
+      .arrive { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: stretch; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <p class="banner">Propuesta para enseñar al local. Precios y platos salen de reseñas públicas, no de una carta oficial.</p>
+  <header>
+    <a class="brand" href="#inicio">Bahía Blanca</a>
+    <nav>
+      <a href="#carta">Carta</a>
+      <a href="#casa">La casa</a>
+      <a href="#voces">Voces</a>
+      <a href="#llegar">Llegar</a>
+    </nav>
+    <a class="btn" href="tel:+34683114384">Llamar</a>
+  </header>
+  <main id="inicio">
+    <section class="hero">
+      <div id="scene" aria-hidden="true"></div>
+      <div class="scrim"></div>
+      <div class="hero-copy">
+        <p class="kicker">Chamartín · casa desde 2014</p>
+        <h1>El bar de siempre, a un paso del tren.</h1>
+        <p class="lede">Desayuno, tortilla que sale del momento y menú casero. Terraza cubierta, sin el ruido de la calle.</p>
+        <div class="row">
+          <a class="btn" href="#carta">Ver lo que se pide</a>
+          <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Cafeter%C3%ADa+Bah%C3%ADa+Blanca+San+Ram%C3%B3n+Nonato+4+Madrid">Cómo llegar</a>
+        </div>
+      </div>
+    </section>
+    <section class="wrap split">
+      <div>
+        <p class="kicker">Por qué esta web</p>
+        <h2>Poca escena. Mucha casa.</h2>
+      </div>
+      <div class="muted">
+        <p>Una cafetería de barrio no necesita un mundo que se recorre. Necesita que en el primer segundo se huela el café, y que la carta, el horario y el teléfono estén en texto de verdad.</p>
+        <p>Esta demo hace eso. Si el local quiere seguir, se cambia la escena por fotos suyas y la carta oficial.</p>
+      </div>
+    </section>
+    <section id="carta" class="band">
+      <div class="wrap">
+        <p class="kicker">Carta hablada</p>
+        <h2>Lo que la gente pide</h2>
+        <p class="muted">No hay menú oficial publicado. Los precios con cifra vienen de reseñas y pueden haber cambiado.</p>
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-tab="desayuno">Desayuno</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="menu">Menú del día</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="barra">De la barra</button>
+        </div>
+        <div class="sheet" id="sheet"></div>
+      </div>
+    </section>
+    <section id="casa" class="wrap">
+      <p class="kicker">La casa</p>
+      <h2>Barra, terraza y el tren al lado.</h2>
+      <div class="facts">
+        <div class="card"><p class="kicker">Casa</p><p>Bar de barrio desde 2014. Dani al frente.</p></div>
+        <div class="card"><p class="kicker">Aforo</p><p>Unos 30 sitios, según un directorio.</p></div>
+        <div class="card"><p class="kicker">Terraza</p><p>Cubierta y tranquila, sin tráfico encima.</p></div>
+        <div class="card"><p class="kicker">Servicio</p><p>En el local, para llevar y, según fichas, a domicilio.</p></div>
+        <div class="card"><p class="kicker">Reforma</p><p>El local se reformó; las reseñas lo notan.</p></div>
+        <div class="card"><p class="kicker">Llegar</p><p>A un paso de la estación de Chamartín. Parking cerca.</p></div>
+      </div>
+      <div class="barbox">
+        <div><p style="font-family:Fraunces,Georgia,serif;font-size:2rem;margin:0">4,4</p><p class="muted" style="color:rgba(246,239,228,.75)">Google, en fichas públicas</p></div>
+        <div>
+          <p style="margin:0.2rem 0">Lunes a viernes · 08:00–00:00</p>
+          <p style="margin:0.2rem 0">Sábado · 08:00–17:00</p>
+          <p style="margin:0.2rem 0">Domingo y festivos · Cerrado</p>
+        </div>
+        <div>
+          <a href="tel:+34683114384" style="font-size:1.15rem">+34 683 11 43 84</a>
+          <p style="color:rgba(246,239,228,.75)">Los directorios no coinciden en el cierre. Conviene confirmar.</p>
+        </div>
+      </div>
+    </section>
+    <section id="voces" class="band">
+      <div class="wrap">
+        <p class="kicker">Voces</p>
+        <h2>Lo que se repite</h2>
+        <div class="voices" style="margin-top:1.4rem">
+          <figure><blockquote>“No había mañana en la que no pasara. La comida y el café, espectaculares.”</blockquote><figcaption>Natalie Acevedo · reseña reciente</figcaption></figure>
+          <figure><blockquote>“Mi bar favorito de la zona. Dani y el personal, siempre. Terraza amplia, sin ruido de coches.”</blockquote><figcaption>Jaime A. M. · Google</figcaption></figure>
+          <figure><blockquote>“Sacan tortillas por la mañana y vuelan. Menú: dos platos, bebida y postre, 12 €.”</blockquote><figcaption>Jose · Google, 2025</figcaption></figure>
+          <figure><blockquote>“Menú 11 €, comida casera, terraza sin tráfico y atención perfecta.”</blockquote><figcaption>Oscar Oca · Google</figcaption></figure>
+        </div>
+        <p class="muted">También: Tripadvisor 4,5 sobre 8 opiniones. El Tenedor, 3,8 sobre unas 105.</p>
+      </div>
+    </section>
+    <section id="llegar" class="wrap arrive">
+      <div>
+        <p class="kicker">Llegar</p>
+        <h2>Calle de San Ramón Nonato 4</h2>
+        <p class="muted">Chamartín, Madrid. Las fichas ponen el código 28046. Está en Castilla, a pocos minutos de Chamartín.</p>
+        <div class="row">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Cafeter%C3%ADa+Bah%C3%ADa+Blanca+San+Ram%C3%B3n+Nonato+4+Madrid">Abrir en el mapa</a>
+          <a class="btn line" href="tel:+34683114384">+34 683 11 43 84</a>
+        </div>
+        <p class="muted">Fuentes: Sluurpy, Tripadvisor, TheFork, Trip.com, Mygon y reseñas de Google, noviembre de 2026.</p>
+      </div>
+      <iframe title="Mapa de Cafetería Bahía Blanca" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-3.6955%2C40.4646%2C-3.6794%2C40.4746&layer=mapnik&marker=40.4696192%2C-3.6874562"></iframe>
+    </section>
+  </main>
+  <footer>Demo de presentación · Cafetería Bahía Blanca · Calle de San Ramón Nonato 4</footer>
+  <script type="module">
+    const carta = {
+      desayuno: { lead: "Lo que más se nombra por la mañana, junto a la estación.", items: [
+        ["Tostada de tomate, serrano y huevos", "Huevos cremosos y el punto salado del jamón.", "consultar"],
+        ["Tortilla de patata", "Con cebolla o sin ella. Por la mañana se acaba.", "consultar"],
+        ["Café", "Varias reseñas lo ponen al nivel de la comida.", "1–10 €"] ]},
+      menu: { lead: "Comida casera. El precio no está en una carta oficial.", items: [
+        ["Dos platos, bebida y postre", "Raciones generosas. Reseñas de 2025.", "11–12 €"],
+        ["Referencias antiguas", "Hace años se hablaba de un menú cercano a 10 €.", "~10 €"] ]},
+      barra: { lead: "Platos que la gente cita. Sin precio de carta a la vista.", items: [
+        ["Patatas bravas", "Nombradas entre lo que no deja indiferente.", "consultar"],
+        ["Rabo de toro", "Uno de los platos con más carácter.", "consultar"],
+        ["Bocadillo Telemadrid", "El bocadillo estrella, según una ficha.", "consultar"],
+        ["Hamburguesa de novillo", "También citada en la misma ficha.", "consultar"],
+        ["Lubina", "El pescado que figura en directorios.", "consultar"],
+        ["Copa o caña con tapa", "Una reseña hablaba de copas sobre 5 €.", "~5 €"] ]}
+    };
+    const sheet = document.getElementById("sheet");
+    function show(id) {
+      const c = carta[id];
+      sheet.innerHTML = `<p class="muted">${c.lead}</p>` + c.items.map(([n,note,p]) =>
+        `<div class="dish"><div><strong>${n}</strong><p class="muted" style="margin:0.2rem 0 0">${note}</p></div><span class="price">${p}</span></div>`).join("");
+      document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === id ? "true" : "false"));
+    }
+    document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => show(b.dataset.tab)));
+    show("desayuno");
+
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const THREE = await import("https://unpkg.com/three@0.170.0/build/three.module.js");
+    const el = document.getElementById("scene");
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+    renderer.setSize(el.clientWidth, el.clientHeight);
+    renderer.setClearColor(0x3a241c, 1);
+    el.appendChild(renderer.domElement);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34, el.clientWidth / Math.max(el.clientHeight, 1), 0.1, 30);
+    camera.position.set(0.95, 0.92, 1.85);
+    scene.add(new THREE.AmbientLight(0xfff1dc, 0.85));
+    const key = new THREE.DirectionalLight(0xffd7a8, 2.4);
+    key.position.set(-2.2, 4.2, 2.4);
+    scene.add(key);
+    const wood = new THREE.MeshStandardMaterial({ color: 0x6a4128, roughness: 0.72 });
+    const counter = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.16, 3.2), wood);
+    counter.position.set(0, 0.42, 0.2);
+    scene.add(counter);
+    const wall = new THREE.Mesh(new THREE.PlaneGeometry(10, 5), new THREE.MeshStandardMaterial({ color: 0x8a5a40 }));
+    wall.position.set(0, 2.2, -1.6);
+    scene.add(wall);
+    const stripe = new THREE.MeshStandardMaterial({ color: 0x9a3f24 });
+    const cream = new THREE.MeshStandardMaterial({ color: 0xf3e6d4 });
+    for (let i = 0; i < 9; i++) {
+      const a = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.08, 0.7), i % 2 ? cream : stripe);
+      a.position.set(-1.7 + i * 0.44, 2.15, -1.15);
+      a.rotation.x = -0.35;
+      scene.add(a);
+    }
+    const ceramic = new THREE.MeshStandardMaterial({ color: 0xf7f1e8, roughness: 0.28 });
+    const pts = [[0.01,0],[0.34,0.02],[0.4,0.08],[0.36,0.42],[0.4,0.62],[0.52,0.74],[0.48,0.8]].map(([x,y]) => new THREE.Vector2(x,y));
+    const cup = new THREE.Mesh(new THREE.LatheGeometry(pts, 40), ceramic);
+    const coffee = new THREE.Mesh(new THREE.CircleGeometry(0.4, 32), new THREE.MeshStandardMaterial({ color: 0x3b2416 }));
+    coffee.rotation.x = -Math.PI / 2; coffee.position.y = 0.7;
+    const handle = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.035, 10, 20, Math.PI), ceramic);
+    handle.position.set(0.5, 0.42, 0); handle.rotation.z = -Math.PI / 2;
+    const saucer = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.68, 0.045, 32), ceramic);
+    saucer.position.y = -0.02;
+    const group = new THREE.Group();
+    group.add(cup, coffee, handle, saucer);
+    group.position.set(0.85, 0.52, 0.15);
+    group.scale.setScalar(1.25);
+    scene.add(group);
+    const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.58, 0.04, 28), ceramic);
+    plate.position.set(-0.95, 0.52, 0.15);
+    const tortilla = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.42, 0.16, 28), new THREE.MeshStandardMaterial({ color: 0xe0a84a }));
+    tortilla.position.set(-0.95, 0.64, 0.15);
+    scene.add(plate, tortilla);
+    const pointer = { x: 0, y: 0 };
+    if (!reduced) el.parentElement.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      pointer.x = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      pointer.y = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    });
+    addEventListener("resize", () => {
+      camera.aspect = el.clientWidth / Math.max(el.clientHeight, 1);
+      camera.updateProjectionMatrix();
+      renderer.setSize(el.clientWidth, el.clientHeight);
+    });
+    const clock = new THREE.Clock();
+    (function tick() {
+      requestAnimationFrame(tick);
+      const t = clock.getElapsedTime();
+      if (!reduced) {
+        group.rotation.y = Math.sin(t * 0.35) * 0.08 + pointer.x * 0.12;
+        camera.position.x += (0.95 + pointer.x * 0.12 - camera.position.x) * 0.04;
+        camera.position.y += (0.92 - pointer.y * 0.06 - camera.position.y) * 0.04;
+      }
+      camera.lookAt(0.35, 0.72, 0);
+      renderer.render(scene, camera);
+    })();
+  </script>
+</body>
+</html>
